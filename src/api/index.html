@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Minegate · Overview</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        :root {
+            color-scheme: dark;
+            --bg: #0b0e14;
+            --panel: #121720;
+            --line: #262e3b;
+            --muted: #99a6bb;
+            --accent: #8baee0;
+            --blue: #a3b9b5;
+        }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: #eef3fc;
+            font:
+                14px/1.5 system-ui,
+                sans-serif;
+        }
+        header {
+            border-bottom: 1px solid var(--line);
+            background: #10141c;
+        }
+        main,
+        nav {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+        nav,
+        .row,
+        .brand,
+        .legend,
+        button,
+        .entry {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        nav {
+            height: 56px;
+            gap: 26px;
+        }
+        .brand {
+            font-size: 18px;
+            letter-spacing: -0.7px;
+            font-weight: 650;
+            margin-right: auto;
+        }
+        a,
+        small,
+        .muted,
+        label,
+        summary {
+            color: var(--muted);
+            text-decoration: none;
+        }
+        a:hover,
+        summary:hover {
+            color: white;
+        }
+        .ok {
+            color: #90c5ae;
+        }
+        .bad,
+        #error {
+            color: #ff9096;
+        }
+        .row {
+            justify-content: space-between;
+        }
+        main {
+            padding: 32px 0 60px;
+        }
+        h1,
+        h2,
+        p {
+            margin: 0;
+        }
+        h1 {
+            font-size: 24px;
+            letter-spacing: -1px;
+        }
+        h2 {
+            font-size: 16px;
+            letter-spacing: -0.3px;
+        }
+        button,
+        input,
+        select {
+            background: #0d121a;
+            color: inherit;
+            font: inherit;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            padding: 8px 12px;
+            min-width: 0;
+        }
+        button,
+        summary {
+            cursor: pointer;
+        }
+        button:hover {
+            border-color: var(--muted);
+        }
+        .primary {
+            background: #e4e9f0;
+            color: #171c24;
+            font-weight: 650;
+            border: none;
+            padding: 8px 14px;
+        }
+        .cards,
+        .charts {
+            display: grid;
+            gap: 16px;
+            margin: 22px 0 16px;
+            grid-template-columns: repeat(4, 1fr);
+        }
+        section,
+        dialog {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            min-width: 0;
+            padding: 21px;
+        }
+        .cards {
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 13px;
+        }
+        .cards section {
+            border: 0;
+            border-radius: 0;
+            padding: 16px 21px;
+        }
+        strong {
+            display: block;
+            font-size: 23px;
+            margin-top: 4px;
+            font-weight: 600;
+            line-height: 1.3;
+            letter-spacing: -0.7px;
+            font-variant-numeric: tabular-nums;
+        }
+        .charts {
+            grid-template-columns: 2fr 1fr;
+            margin-top: 0;
+        }
+        .legend {
+            gap: 20px;
+            font-size: 13px;
+            margin: 16px 0;
+        }
+        .legend b {
+            margin-left: 5px;
+            font-variant-numeric: tabular-nums;
+        }
+        canvas {
+            width: 100%;
+            height: 166px;
+            display: block;
+        }
+        meter {
+            width: 100%;
+        }
+        .track {
+            height: 6px;
+            background: #252e3d;
+            border-radius: 5px;
+            margin: 10px 0 20px;
+            overflow: hidden;
+        }
+        .track div {
+            height: 100%;
+            background: var(--accent);
+            transition: width 0.4s;
+        }
+        #ram {
+            background: var(--blue);
+        }
+        .resources h2 {
+            margin-bottom: 23px;
+        }
+        .resources footer {
+            border-top: 1px solid var(--line);
+            padding-top: 13px;
+            font-size: 13px;
+        }
+        .routes {
+            padding: 0;
+            overflow: hidden;
+        }
+        .routes > .row {
+            padding: 16px 21px;
+        }
+        .entry,
+        .head {
+            display: grid;
+            grid-template-columns: 1.5fr 1.4fr 1fr 0.7fr 60px;
+            gap: 14px;
+            padding: 16px 21px;
+            border-top: 1px solid var(--line);
+        }
+        .head {
+            background: #0f141c;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 11px;
+            color: var(--muted);
+            padding-block: 10px;
+        }
+        .entry > div {
+            overflow-wrap: anywhere;
+        }
+        .tag {
+            display: inline-block;
+            font: 600 11px monospace;
+            padding: 3px 6px;
+            border-radius: 5px;
+            background: #252c36;
+            color: #c2cad6;
+            margin: 3px 6px 3px 0;
+        }
+        small {
+            font-size: 12px;
+        }
+        dialog {
+            width: min(640px, 95vw);
+            color: inherit;
+        }
+        dialog::backdrop {
+            background: #03070dcc;
+        }
+        label {
+            display: grid;
+            gap: 5px;
+            font-size: 13px;
+            margin: 10px 0;
+        }
+        input,
+        select {
+            color: #edf3ff;
+            width: 100%;
+        }
+        fieldset {
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            margin: 14px 0;
+            min-width: 0;
+        }
+        .fields {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: 1fr 2fr 1fr;
+        }
+        .pair {
+            grid-template-columns: 1fr 1fr;
+        }
+        #error {
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+        [hidden] {
+            display: none !important;
+        }
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+            .charts {
+                grid-template-columns: 1fr;
+            }
+            .head {
+                display: none;
+            }
+            .entry {
+                grid-template-columns: 1fr 1fr;
+            }
+            .entry button {
+                justify-self: start;
+            }
+        }
+        @media (max-width: 560px) {
+            nav {
+                gap: 12px;
+                font-size: 12px;
+            }
+            .brand {
+                font-size: 17px;
+            }
+            .cards section,
+            section {
+                padding: 14px;
+            }
+            .charts {
+                gap: 9px;
+            }
+            .legend {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .cards {
+                font-size: 12px;
+            }
+            .fields {
+                grid-template-columns: 1fr 1fr;
+            }
+            .fields label:nth-child(2) {
+                grid-column: 1/-1;
+                grid-row: 1;
+            }
+            .routes input {
+                width: 135px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .primary {
+                padding: 9px;
+            }
+            .entry {
+                font-size: 13px;
+            }
+            main {
+                padding-top: 20px;
+            }
+        }
+    </style>
+    <header>
+        <nav>
+            <div class="brand">
+                <svg
+                    width="23"
+                    height="25"
+                    viewBox="0 0 32 34"
+                    aria-hidden="true"
+                >
+                    <path fill="#dbe4ef" d="M1 9 16 1l15 8-15 8z" />
+                    <path
+                        fill="#a3b2c6"
+                        d="M1 11l14 7.5V33l-5-2.7v-9l-4-2.1v9L1 25.5z"
+                    />
+                    <path
+                        fill="#7689a4"
+                        d="M31 11l-14 7.5V33l14-7.5v-8l-7 3.7v4l3-1.6v.9l-6 3.2v-7L31 15z"
+                    /></svg
+                >Minegate
+            </div>
+            <a href="/docs">API docs ↗</a>
+        </nav>
+    </header>
+    <main>
+        <div class="row">
+            <div>
+                <h1>Overview</h1>
+                <p class="muted" id="domain">Waiting for metrics…</p>
+            </div>
+            <button class="primary" id="new">Add route</button>
+        </div>
+        <div class="cards" id="cards"></div>
+        <div class="charts">
+            <section>
+                <div class="row">
+                    <h2>TCP traffic</h2>
+                    <select
+                        id="range"
+                        aria-label="Traffic window"
+                        style="width: auto; font-size: 12px"
+                    >
+                        <option value="60">Last minute</option>
+                        <option value="300">Last 5 minutes</option>
+                    </select>
+                </div>
+                <div class="legend">
+                    <span style="color: var(--accent)">↓ Inbound <b id="rx">—</b></span
+                    ><span style="color: var(--blue)"
+                        >↑ Outbound <b id="tx">—</b></span
+                    >
+                </div>
+                <canvas
+                    id="plot"
+                    aria-label="Inbound and outbound TCP bytes per second"
+                ></canvas>
+            </section>
+            <section class="resources">
+                <h2>Host resources</h2>
+                <div class="row">
+                    <span class="muted">CPU usage</span><b id="cpuValue">—</b>
+                </div>
+                <div class="track"><div id="cpu"></div></div>
+                <div class="row">
+                    <span class="muted">Memory</span><b id="ramValue">—</b>
+                </div>
+                <div class="track"><div id="ram"></div></div>
+                <footer>
+                    <div class="row">
+                        <span class="muted">Minegate memory</span
+                        ><span id="memory">—</span>
+                    </div>
+                    <div class="row" style="margin-top: 12px">
+                        <span class="muted">Uptime</span
+                        ><span id="uptime">—</span>
+                    </div>
+                </footer>
+            </section>
+        </div>
+        <section class="routes">
+            <div class="row">
+                <h2>Routes</h2>
+                <input
+                    id="search"
+                    type="search"
+                    placeholder="Search routes…"
+                    aria-label="Search routes"
+                    style="max-width: 210px"
+                />
+            </div>
+            <div class="head">
+                <span>Domain</span><span>Backends</span><span>Balancing</span
+                ><span>Activity</span><span></span>
+            </div>
+            <div id="rows"></div>
+        </section>
+        <section style="margin-top: 16px">
+            <div class="row">
+                <h2>Activity log</h2>
+                <select id="level" aria-label="Log level" style="width: auto">
+                    <option value="">All levels</option>
+                    <option>INFO</option>
+                    <option>WARN</option>
+                    <option>ERROR</option>
+                </select>
+            </div>
+            <div
+                id="logs"
+                style="
+                    margin-top: 14px;
+                    max-height: 300px;
+                    overflow: auto;
+                    font: 13px/1.8 monospace;
+                    overflow-wrap: anywhere;
+                "
+            ></div>
+        </section>
+    </main>
+    <dialog id="editor">
+        <form id="form">
+            <div class="row">
+                <h2 id="title"></h2>
+                <button type="button" id="cancel" aria-label="Close">✕</button>
+            </div>
+            <label
+                >Subdomain<input
+                    id="subdomain"
+                    required
+                    pattern="[a-zA-Z0-9_.\-]+"
+                    maxlength="253"
+            /></label>
+            <label>TCP load balancing<select id="strategy"></select></label>
+            <div id="backends"></div>
+            <button type="button" id="add">Add backend</button>
+            <p id="error" role="alert"></p>
+            <div class="row">
+                <button type="button" class="bad" id="delete">
+                    Delete route</button
+                ><button class="primary" style="margin-left: auto">
+                    Save route
+                </button>
+            </div>
+        </form>
+    </dialog>
+    <script>
+        const $ = (id) => document.getElementById(id);
+        const escapeHTML = (value) =>
+            String(value).replace(
+                /[&<>"']/g,
+                (c) =>
+                    ({
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#39;",
+                    })[c],
+            );
+        const strategies = [
+            "round_robin",
+            "least_connections",
+            "least_ping",
+            "weighted_random",
+            "random",
+        ];
+        const pretty = (name) =>
+            name.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
+        $("strategy").innerHTML = strategies
+            .map((s) => `<option value="${s}">${pretty(s)}</option>`)
+            .join("");
+        const cards = ["Routes", "Backends", "TCP connections", "UDP sessions"];
+        $("cards").innerHTML = cards
+            .map((name, i) =>
+                `<section><span class="muted">${name}</span><strong id="count${i}">—</strong></section>`,
+            )
+            .join("");
+        let snapshot,
+            editing,
+            points = [];
+        function rate(n) {
+            const i = Math.min(4, Math.floor(Math.log2(Math.max(1, n)) / 10));
+            return (
+                +(n / 1024 ** i).toFixed(1) +
+                " " +
+                ["B", "KiB", "MiB", "GiB", "TiB"][i] +
+                "/s"
+            );
+        }
+        function draw() {
+            const canvas = $("plot"),
+                w = canvas.clientWidth,
+                h = canvas.clientHeight,
+                d = devicePixelRatio;
+            canvas.width = w * d;
+            canvas.height = h * d;
+            const c = canvas.getContext("2d");
+            c.scale(d, d);
+            const span = Number($("range").value),
+                now = Date.now();
+            const data = points.filter((p) => now - p[0] <= span * 1000);
+            const max = Math.max(4, ...data.flatMap((p) => p.slice(1)));
+            c.font = "11px system-ui";
+            c.fillStyle = "#96a4ba";
+            c.strokeStyle = "#293242";
+            for (let i = 0; i <= 4; i++) {
+                const y = 8 + (i * (h - 34)) / 4;
+                c.fillText(rate((max * (4 - i)) / 4), 0, y + 4);
+                c.beginPath();
+                c.moveTo(76, y);
+                c.lineTo(w, y);
+                c.stroke();
+                c.textAlign = i === 4 ? "right" : "center";
+                c.fillText(
+                    i === 4 ? "Now" : (span * (4 - i)) / 4 + "s ago",
+                    76 + (i * (w - 76)) / 4,
+                    h - 3,
+                );
+                c.textAlign = "left";
+            }
+            for (const [k, color] of [
+                [2, "#a3b9b5"],
+                [1, "#8baee0"],
+            ]) {
+                c.strokeStyle = color;
+                c.lineWidth = 2;
+                c.beginPath();
+                let last;
+                for (const p of data) {
+                    const x = w - ((now - p[0]) / (span * 1000)) * (w - 76),
+                        y = 8 + (1 - p[k] / max) * (h - 34);
+                    if (!last || p[0] - last > 6500) c.moveTo(x, y);
+                    c.lineTo(x, y);
+                    last = p[0];
+                    if (p === data.at(-1)) {
+                        c.fillStyle = color;
+                        c.fillRect(x - 3, y - 2, 4, 4);
+                    }
+                }
+                c.stroke();
+            }
+        }
+        new ResizeObserver(draw).observe($("plot"));
+        $("range").onchange = draw;
+        function sessions(route) {
+            return route.backends.reduce(
+                (n, b) => n + (b.active_sessions || 0),
+                0,
+            );
+        }
+        function renderRoutes() {
+            if (!snapshot) return;
+            const query = $("search").value.toLowerCase();
+            const html =
+                snapshot.routes
+                    .map((r, i) => {
+                        const domain = r.subdomain + "." + snapshot.root_domain;
+                        if (!domain.toLowerCase().includes(query)) return "";
+                        const backends = r.backends
+                            .map((b) => {
+                                const udp = b.protocol === "udp",
+                                    up = udp ? b.running : b.online;
+                                const status = up == null ? "Checking…" : udp ? (up ? "Running" : "Stopped") : up ? "Online" : "Offline";
+                                return `<div><span class="tag">${udp ? "UDP" : "TCP"}</span>${escapeHTML(b.host)}:${b.port}<br><small class="${up == null ? "muted" : up ? "ok" : "bad"}">${status}</small> <small>${udp ? "· Port " + (b.listen_port ?? b.port) : b.ping_ms != null ? "· " + b.ping_ms.toFixed(1) + " ms" : ""}</small></div>`;
+                            })
+                            .join("");
+                        return `<div class="entry"><div><b>${escapeHTML(domain)}</b></div><div>${backends}</div><div class="muted">${pretty(r.load_balance_strategy)}</div><div>${r.active_connections} TCP<br>${sessions(r)} UDP</div><button data-index="${i}">Edit</button></div>`;
+                    })
+                    .join("") ||
+                `<p class="muted" style="padding:24px;text-align:center">${query ? "No matching routes" : "No routes yet. Add a route to start forwarding traffic."}</p>`;
+            if ($("rows").innerHTML !== html) $("rows").innerHTML = html;
+        }
+        $("search").oninput = renderRoutes;
+        $("rows").onclick = (e) => {
+            if (e.target.matches("button"))
+                openEditor(snapshot.routes[e.target.dataset.index]);
+        };
+        const source = new EventSource("/events");
+        let logs = [];
+        function renderLogs() {
+            const entries = logs.filter(
+                (l) => !$("level").value || l.level === $("level").value,
+            );
+            $("logs").innerHTML =
+                entries
+                    .map(
+                        (l) =>
+                            `<div><span class="muted">${new Date(l.timestamp).toLocaleTimeString()}</span> <b class="${l.level === "INFO" ? "muted" : "bad"}">${escapeHTML(l.level)}</b> ${escapeHTML(l.message)}<span class="muted">${escapeHTML(l.detail)}</span></div>`,
+                    )
+                    .join("") || "No matching events";
+        }
+        $("level").onchange = renderLogs;
+        source.addEventListener("logs", (event) => {
+            const next = JSON.parse(event.data);
+            if (!logs.length || JSON.stringify(next) !== JSON.stringify(logs)) {
+                logs = next;
+                renderLogs();
+            }
+        });
+        source.onerror = () => {
+            $("domain").textContent = "Metrics unavailable. Retrying…";
+        };
+        source.onmessage = (e) => {
+            snapshot = JSON.parse(e.data);
+            const {
+                network: n,
+                throughput: t,
+                system,
+                process,
+                routes,
+            } = snapshot;
+            $("domain").textContent = snapshot.root_domain;
+            [
+                n.total_routes,
+                n.total_backends,
+                n.total_connections,
+                routes.reduce((sum, r) => sum + sessions(r), 0),
+            ].forEach((v, i) => ($("count" + i).textContent = v));
+            $("uptime").textContent = snapshot.uptime;
+            $("memory").textContent =
+                process?.ram_mb != null ? process.ram_mb + " MiB" : "—";
+            for (const key of ["cpu", "ram"]) {
+                const v = system?.[key + "_percent"];
+                $(key).style.width = (v ?? 0) + "%";
+                $(key + "Value").textContent = v == null ? "—" : v + "%";
+            }
+            $("rx").textContent = rate(t.bytes_recv_rate);
+            $("tx").textContent = rate(t.bytes_sent_rate);
+            points.push([Date.now(), t.bytes_recv_rate, t.bytes_sent_rate]);
+            points = points.filter((p) => Date.now() - p[0] <= 300000);
+            draw();
+            renderRoutes();
+        };
+        function addBackend(b = {}) {
+            const field = document.createElement("fieldset");
+            const input = (label, name, value, limits = "") =>
+                `<label>${label}<input required name="${name}" value="${escapeHTML(b[name] ?? value)}" ${limits}></label>`;
+            const port = 'type="number" min="1" max="65535"',
+                positive = 'type="number" min="1"';
+            field.innerHTML = `<div class="fields"><label>Protocol<select name="protocol"><option value="tcp">TCP</option><option value="udp">UDP</option></select></label>
+ ${input("Host", "host", "")}${input("Port", "port", 25565, port)}</div>
+ <div class="fields pair tcp">${input("Weight", "weight", 1, 'type="number"')}${input("Priority", "priority", 0, 'type="number"')}</div>
+ <div class="fields pair udpFields">${input("Listen host", "listen_host", "0.0.0.0")}${input("Listen port", "listen_port", b.port ?? 25565, port)}
+ ${input("Max sessions", "max_sessions", 256, positive)}${input("Idle timeout (s)", "idle_timeout_seconds", 60, positive)}</div>
+ <button type="button">Remove backend</button>`;
+            const protocol = field.querySelector("select");
+            protocol.value = b.protocol ?? "tcp";
+            protocol.onchange = () => {
+                for (const [selector, type] of [
+                    [".tcp", "tcp"],
+                    [".udpFields", "udp"],
+                ]) {
+                    const group = field.querySelector(selector);
+                    group.hidden = protocol.value !== type;
+                    group
+                        .querySelectorAll("input")
+                        .forEach((el) => (el.disabled = group.hidden));
+                }
+            };
+            protocol.onchange();
+            field.querySelector("button").onclick = () => field.remove();
+            $("backends").append(field);
+        }
+        function openEditor(route) {
+            editing = route;
+            $("title").textContent = route ? "Edit route" : "Add route";
+            $("subdomain").value = route?.subdomain ?? "";
+            $("subdomain").disabled = !!route;
+            $("strategy").value = route?.load_balance_strategy ?? "round_robin";
+            $("delete").hidden = !route;
+            $("error").textContent = "";
+            $("backends").replaceChildren();
+            for (const b of route?.backends ?? [{}]) addBackend(b);
+            $("editor").showModal();
+        }
+        $("new").onclick = () => openEditor();
+        $("add").onclick = () => addBackend();
+        $("cancel").onclick = () => $("editor").close();
+        $("delete").onclick = () => {
+            if (
+                confirm(
+                    "Delete " + editing.subdomain + " and all its backends?",
+                )
+            )
+                save("DELETE");
+        };
+        $("form").onsubmit = (e) => {
+            e.preventDefault();
+            const backends = Array.from($("backends").children, (field) =>
+                Object.fromEntries(
+                    Array.from(
+                        field.querySelectorAll("[name]:enabled"),
+                        (el) => [
+                            el.name,
+                            el.type === "number"
+                                ? el.valueAsNumber
+                                : el.value.trim(),
+                        ],
+                    ),
+                ),
+            );
+            if (!backends.length) {
+                $("error").textContent = "Add at least one backend.";
+                return;
+            }
+            save(editing ? "PUT" : "POST", {
+                subdomain: $("subdomain").value,
+                backends,
+                load_balance: $("strategy").value,
+            });
+        };
+        async function save(method, body) {
+            const buttons = $("form").querySelectorAll("button");
+            buttons.forEach((b) => (b.disabled = true));
+            $("editor").oncancel = (e) => e.preventDefault();
+            try {
+                const res = await fetch(
+                    "/route" +
+                        (editing
+                            ? "/" + encodeURIComponent(editing.subdomain)
+                            : ""),
+                    {
+                        method,
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(body),
+                    },
+                );
+                if (!res.ok)
+                    throw Error((await res.json()).detail || res.statusText);
+                $("editor").close();
+                $("search").value = "";
+            } catch (err) {
+                $("error").textContent = err.message;
+            } finally {
+                buttons.forEach((b) => (b.disabled = false));
+                $("editor").oncancel = null;
+            }
+        }
+    </script>
+</html>

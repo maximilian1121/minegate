@@ -1,0 +1,12 @@
+services:
+  minegate:
+    build: .
+    container_name: minegate
+    ports:
+      - "25565:25565"
+      - "8000:8000"
+      # Enable when using the matching UDP route in config.yaml.
+      # - "24454:24454/udp"
+    volumes:
+      - ./config:/config
+    restart: unless-stopped
