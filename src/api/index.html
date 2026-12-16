@@ -383,7 +383,8 @@
                     </select>
                 </div>
                 <div class="legend">
-                    <span style="color: var(--accent)">↓ Inbound <b id="rx">—</b></span
+                    <span style="color: var(--accent)"
+                        >↓ Inbound <b id="rx">—</b></span
                     ><span style="color: var(--blue)"
                         >↑ Outbound <b id="tx">—</b></span
                     >
@@ -508,8 +509,9 @@
             .join("");
         const cards = ["Routes", "Backends", "TCP connections", "UDP sessions"];
         $("cards").innerHTML = cards
-            .map((name, i) =>
-                `<section><span class="muted">${name}</span><strong id="count${i}">—</strong></section>`,
+            .map(
+                (name, i) =>
+                    `<section><span class="muted">${name}</span><strong id="count${i}">—</strong></section>`,
             )
             .join("");
         let snapshot,
@@ -597,7 +599,16 @@
                             .map((b) => {
                                 const udp = b.protocol === "udp",
                                     up = udp ? b.running : b.online;
-                                const status = up == null ? "Checking…" : udp ? (up ? "Running" : "Stopped") : up ? "Online" : "Offline";
+                                const status =
+                                    up == null
+                                        ? "Checking…"
+                                        : udp
+                                          ? up
+                                              ? "Running"
+                                              : "Stopped"
+                                          : up
+                                            ? "Online"
+                                            : "Offline";
                                 return `<div><span class="tag">${udp ? "UDP" : "TCP"}</span>${escapeHTML(b.host)}:${b.port}<br><small class="${up == null ? "muted" : up ? "ok" : "bad"}">${status}</small> <small>${udp ? "· Port " + (b.listen_port ?? b.port) : b.ping_ms != null ? "· " + b.ping_ms.toFixed(1) + " ms" : ""}</small></div>`;
                             })
                             .join("");
